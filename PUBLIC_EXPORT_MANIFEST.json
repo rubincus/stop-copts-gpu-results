@@ -1,0 +1,70 @@
+{
+ "generated_at": "2026-12-06T21:09:12Z",
+ "files": [
+  {
+   "path": ".gitattributes",
+   "bytes": 217,
+   "sha256": "f816bc9bd401a2219f98a517f6b8ec52cb3cc433523a7c2d395e0a8fe856bf3d"
+  },
+  {
+   "path": ".gitignore",
+   "bytes": 93,
+   "sha256": "0be93a0b104617cdc3ba43036d17a580925c6cb7d9ab87d30a4458d5353a35c6"
+  },
+  {
+   "path": "README.md",
+   "bytes": 5770,
+   "sha256": "5b2094748ceffe5996c6fc2e11fc5aefb5da4018b0ea217d91a4d3aecb49109d"
+  },
+  {
+   "path": "data/ablation_granular_runs.csv",
+   "bytes": 4747,
+   "sha256": "6261e8b2087e5768d572efb553d19db38a522749bf8a2ed764a76017ab90fe78"
+  },
+  {
+   "path": "data/ablation_granular_summary.csv",
+   "bytes": 1706,
+   "sha256": "623d18e1dbc6113b1d7b6be30ad68ff37f634c239202041a6a66e5530640f017"
+  },
+  {
+   "path": "data/best_known_values.csv",
+   "bytes": 8303,
+   "sha256": "e8cc2b63ddc099b148d1ed569d5db6b9548b72197735c55e316adf20a987d8c2"
+  },
+  {
+   "path": "data/cpu_gpu.csv",
+   "bytes": 731,
+   "sha256": "627f72de9dfa6f0ae2acc4a27f92808db84b0cf2a5ca4166493e9c45e5163060"
+  },
+  {
+   "path": "data/instances_manifest.csv",
+   "bytes": 7628,
+   "sha256": "513fc6ecb3b6d8021659199dcb5eb44e177f5eb26366dfd61a3291a0858d63ca"
+  },
+  {
+   "path": "data/instances_source.json",
+   "bytes": 605,
+   "sha256": "428c8b805b6b214660e44f378fc9ae9e80880a70c2a4055dacbc019ee8942fb0"
+  },
+  {
+   "path": "data/runs.csv",
+   "bytes": 64298,
+   "sha256": "1ffea6ef3e763b62756f138882d6a4a1733e157765ed608ecddbde37c029f4d3"
+  },
+  {
+   "path": "data/same_state.csv",
+   "bytes": 16368,
+   "sha256": "73521db511fdc948e64cd28fc60223c0db72632130fdf95f01f531413fa42fd8"
+  },
+  {
+   "path": "scripts/verify_solutions.py",
+   "bytes": 5714,
+   "sha256": "ae309f7e6064c35485d23f4edd22ccafa736d1b7ec18a9ebd20a2a073733ed90"
+  },
+  {
+   "path": "solutions/best_solutions.json",
+   "bytes": 112100,
+   "sha256": "4e2f8b64f9e10ace715a79d62f5f7fd61451151fcf707f218e6e27cbc6e7e900"
+  }
+ ]
+}

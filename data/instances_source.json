@@ -1,0 +1,9 @@
+{
+ "title": "Instances and detailed results for the set team orienteering problem",
+ "url": "https://orlab.com.vn/download/instances-and-detailed-results-for-the-set-team-orienteering-problem/",
+ "archive": "STOP_supp.zip",
+ "archive_sha256": "14be0b0001bda7f1762d23d3996e40e4952d274754a1e67a614c6d2b3fb2297a",
+ "downloaded_at": "2026-12-03T14:25:00Z",
+ "instance_folder": "stop_instances",
+ "reference": "Nguyen, T. D., Martinelli, R., Pham, Q. A., Ha, M. H. (2025). The set team orienteering problem. European Journal of Operational Research 321(1), 75-87. https://doi.org/10.1016/j.ejor.2024.09.021"
+}

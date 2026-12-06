@@ -1,0 +1,81 @@
+# CoPTS-OP on the set team orienteering problem: solutions, data and verification
+
+This repository holds the solutions, the per-run records and a verification script of the computational study of
+CoPTS-OP, a cooperative tabu search on a graphics processing unit for the set team orienteering problem (STOP), reported
+in the manuscript *Reachability and set structure in a cooperative search on graphics processing units for the set
+team orienteering problem*. The study covers the 72 instances of the STOP benchmark of Nguyen et al. (2025)
+without an optimality proof: those of the base graphs 201pr1002, 212u1060 and 217vm1084, with two and three vehicles.
+Every solution can be checked with the script included here, which uses only the Python standard library.
+
+## Results
+
+Two configurations were run on every instance, CoPTS-OP and a variant without its reachability filter, with five
+seeds of 200 s each (720 runs). On 26 instances with two vehicles, the seed with the best value of each
+configuration was extended to 600 s (52 runs); a run is deterministic for its seed, so the longer run repeats
+the shorter one and then continues it. The reference values are the best and the mean of the ten runs of the large
+neighborhood search (LNS) of Nguyen et al. (2025).
+
+- The best of the five runs of CoPTS-OP at 200 s exceeds the LNS best on 32 instances, equals it on 31 and
+  is below it on 9; its mean exceeds the LNS mean on 60 instances.
+- Over both configurations and the extended runs, the best value exceeds the LNS best on 38 instances, equals it
+  on 30 and is below it on 4.
+- 8 instances are solved to optimality: their best known value, the higher of the LNS best and the best value
+  found here, equals the bound UB0, the sum of the profits of the clusters that have a customer whose round trip from
+  the depot fits in the per-vehicle budget. On 6 of them the LNS best already equals UB0; on the other
+  2, the values found here are new optimal values.
+
+`data/best_known_values.csv` gives the values of every instance.
+
+## Verify the solutions
+
+Python 3.8 or later is required. Download the instances (see below) and run:
+
+```sh
+python scripts/verify_solutions.py PATH/TO/stop_instances
+```
+
+The script checks the size and SHA-256 of every instance file against `data/instances_manifest.csv`, recomputes the
+length of every route and the profit of every solution of `solutions/best_solutions.json` under the conventions
+below, and checks that the best values of `data/best_known_values.csv` are those of the verified solutions.
+
+### Conventions
+
+- The distance between two vertices is their Euclidean distance rounded up to the next integer
+  (`EDGE_WEIGHT_TYPE: CEIL_2D` in all instance files).
+- Every route starts and ends at the depot, vertex 1, which the routes of `solutions/` omit; vertex ids are those of
+  the instance file.
+- Every route has a length of at most `TMAX`, the per-vehicle budget of the instance file, and there are at most
+  `VEHICLES` routes.
+- No customer is visited twice, and the profit of a cluster is collected once when any of its customers is visited.
+
+## Instances
+
+The instances are not redistributed here. They are in the archive *Instances and detailed results for the set team
+orienteering problem* of Nguyen et al. (2025), downloaded on 2026-12-03 from
+<https://orlab.com.vn/download/instances-and-detailed-results-for-the-set-team-orienteering-problem/> (file `STOP_supp.zip`, SHA-256 `14be0b0001bda7f1762d23d3996e40e4952d274754a1e67a614c6d2b3fb2297a`). The instance files are in its folder `stop_instances`, with the
+subfolders `stop_2veh` and `stop_3veh`; `data/instances_manifest.csv` lists the size and SHA-256 of the 72 files
+used.
+
+Nguyen, T. D., Martinelli, R., Pham, Q. A., Hà, M. H. (2025). The set team orienteering problem. *European Journal of
+Operational Research* 321(1), 75–87. <https://doi.org/10.1016/j.ejor.2024.09.021>
+
+## Contents
+
+- `solutions/best_solutions.json`: for every instance, the routes of a solution with the best value found, the
+  configuration, time limit and seed of the run that found it, and the length of every route.
+- `data/best_known_values.csv`: one row per instance with the bound UB0, the LNS best, mean and time per run
+  (Nguyen et al., 2025), the best value of CoPTS-OP at 200 s, the best value over both configurations and the extended
+  runs, its status against the LNS best, whether it is optimal, and the configurations that reached it.
+- `data/runs.csv`: one row per run of the two configurations (772 runs): best value, LNS best and mean, the first
+  times at which the run attains its final value and reaches and exceeds the LNS best (empty when it does not), steps
+  per walker and elapsed time. Times are read when the host collects the walkers after every epoch of 1000 steps.
+- `data/ablation_granular_runs.csv` and `data/ablation_granular_summary.csv`: runs of CoPTS-OP with a candidate list
+  restricted to the 20 nearest customers, of other clusters, of the depot and of the visited customers, on a
+  stratified sample of 24 instances with seeds 1 to 3, and their comparison with the full list at equal time and
+  at equal number of steps.
+- `data/same_state.csv`: the cost of one step with and without the reachability filter from identical states (the
+  empty solution, a mid-search state and the best solution of a run), with the sizes of the candidate lists.
+- `data/cpu_gpu.csv`: one epoch of 1000 steps of the same search on the GPU and on the CPU from the same state, with
+  identical decisions: identical walkers, times and throughput ratios.
+- `data/instances_manifest.csv` and `data/instances_source.json`: the instance files used and their source.
+- `PUBLIC_EXPORT_MANIFEST.json`: size and SHA-256 of every other file of this repository.

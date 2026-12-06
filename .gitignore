@@ -1,0 +1,4 @@
+# benchmark instances, downloaded separately (see README)
+stop_instances/
+__pycache__/
+*.pyc

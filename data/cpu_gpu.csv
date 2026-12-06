@@ -1,0 +1,7 @@
+instance,m,walkers,steps,walkers_with_identical_final_state,all_arrays_identical,gpu_time_s_without_fma,gpu_time_s_with_fma,cpu_time_s_32_threads,cpu_time_s_one_thread_one_walker,ratio_gpu_to_cpu_32_threads,ratio_gpu_to_one_thread_times_walkers
+201pr1002_T40_p2,3,168,1000,168,yes,0.062147,0.061515,0.860,0.078,13.838,210.85
+201pr1002_T80_p2,2,168,1000,168,yes,0.451859,0.453389,6.589,0.551,14.582,204.86
+212u1060_RND_T60_p2,3,168,1000,168,yes,0.287826,0.287015,4.500,0.409,15.634,238.73
+212u1060_T60_p1,2,168,1000,168,yes,0.529117,0.529428,9.009,0.857,17.026,272.11
+217vm1084_RND_T40_p1,3,168,1000,168,yes,0.385005,0.384204,4.770,0.408,12.389,178.03
+217vm1084_T80_p1,2,168,1000,168,yes,0.453437,0.452277,6.523,0.612,14.386,226.75
