@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T21:09:12Z",
+ "generated_at": "2026-12-12T19:43:36Z",
  "files": [
   {
    "path": ".gitattributes",
@@ -13,8 +13,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 5770,
-   "sha256": "5b2094748ceffe5996c6fc2e11fc5aefb5da4018b0ea217d91a4d3aecb49109d"
+   "bytes": 6345,
+   "sha256": "6e26ec1059428dcebad39dcd5a370f890775b57e976aa27d38314101c1f9bc91"
   },
   {
    "path": "data/ablation_granular_runs.csv",
@@ -23,8 +23,8 @@
   },
   {
    "path": "data/ablation_granular_summary.csv",
-   "bytes": 1706,
-   "sha256": "623d18e1dbc6113b1d7b6be30ad68ff37f634c239202041a6a66e5530640f017"
+   "bytes": 1871,
+   "sha256": "90fd6e1b3bfabfed134646f287d5505783c1b2e5a9f58ed3c85f2315f9c7f49e"
   },
   {
    "path": "data/best_known_values.csv",
@@ -33,8 +33,8 @@
   },
   {
    "path": "data/cpu_gpu.csv",
-   "bytes": 731,
-   "sha256": "627f72de9dfa6f0ae2acc4a27f92808db84b0cf2a5ca4166493e9c45e5163060"
+   "bytes": 1081,
+   "sha256": "796501a444f87fad62f094d4480711e857b9e6d4bc90d92a94cc900806c4981b"
   },
   {
    "path": "data/instances_manifest.csv",
@@ -58,13 +58,18 @@
   },
   {
    "path": "scripts/verify_solutions.py",
-   "bytes": 5714,
-   "sha256": "ae309f7e6064c35485d23f4edd22ccafa736d1b7ec18a9ebd20a2a073733ed90"
+   "bytes": 6565,
+   "sha256": "776cf1b673193c64d49654d4b499b18d957328dd315279b2b13b048a2272e52f"
   },
   {
    "path": "solutions/best_solutions.json",
    "bytes": 112100,
    "sha256": "4e2f8b64f9e10ace715a79d62f5f7fd61451151fcf707f218e6e27cbc6e7e900"
+  },
+  {
+   "path": "solutions/certificates.json",
+   "bytes": 18408,
+   "sha256": "36aeaeab65447374d939dd092921de349fa866aa1f3594b5ec263f5e38232d36"
   }
  ]
 }

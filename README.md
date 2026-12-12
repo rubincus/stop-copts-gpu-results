@@ -2,7 +2,7 @@
 
 This repository holds the solutions, the per-run records and a verification script of the computational study of
 CoPTS-OP, a cooperative tabu search on a graphics processing unit for the set team orienteering problem (STOP), reported
-in the manuscript *Reachability and set structure in a cooperative search on graphics processing units for the set
+in the manuscript *When does exhaustive neighborhood search pay off? Reachability and cluster structure in the set
 team orienteering problem*. The study covers the 72 instances of the STOP benchmark of Nguyen et al. (2025)
 without an optimality proof: those of the base graphs 201pr1002, 212u1060 and 217vm1084, with two and three vehicles.
 Every solution can be checked with the script included here, which uses only the Python standard library.
@@ -63,6 +63,10 @@ Operational Research* 321(1), 75–87. <https://doi.org/10.1016/j.ejor.2024.09.0
 
 - `solutions/best_solutions.json`: for every instance, the routes of a solution with the best value found, the
   configuration, time limit and seed of the run that found it, and the length of every route.
+- `solutions/certificates.json`: for every instance whose best known value equals the bound UB0, the routes of a
+  feasible solution with that profit (in all of them every customer is within reach, so UB0 is the total profit), with
+  the budget, UB0, the LNS best, the best value of the runs and the source of the routes. For one instance the routes
+  are those found for the instance that differs only in its profits (same vertices, clusters and budget).
 - `data/best_known_values.csv`: one row per instance with the bound UB0, the LNS best, mean and time per run
   (Nguyen et al., 2025), the best value of CoPTS-OP at 200 s, the best value over both configurations and the extended
   runs, its status against the LNS best, whether it is optimal, and the configurations that reached it.
@@ -76,6 +80,7 @@ Operational Research* 321(1), 75–87. <https://doi.org/10.1016/j.ejor.2024.09.0
 - `data/same_state.csv`: the cost of one step with and without the reachability filter from identical states (the
   empty solution, a mid-search state and the best solution of a run), with the sizes of the candidate lists.
 - `data/cpu_gpu.csv`: one epoch of 1000 steps of the same search on the GPU and on the CPU from the same state, with
-  identical decisions: identical walkers, times and throughput ratios.
+  identical decisions: identical walkers, times (medians, minima and maxima of repeated measurements from the same
+  state, every repetition ending in the same state) and throughput ratios.
 - `data/instances_manifest.csv` and `data/instances_source.json`: the instance files used and their source.
 - `PUBLIC_EXPORT_MANIFEST.json`: size and SHA-256 of every other file of this repository.

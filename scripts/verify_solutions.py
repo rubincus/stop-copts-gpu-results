@@ -127,6 +127,21 @@ def main():
                   f"lengths {lengths}, budget {inst['tmax']:.0f}")
     print(f"{len(sols) - nbad} of {len(sols)} solutions verified")
     bad += nbad
+    # 2b. certificates of the optimal values: feasible solutions whose profit equals the bound UB0
+    cpath = os.path.join(ROOT, "solutions", "certificates.json")
+    if os.path.exists(cpath):
+        with open(cpath, encoding="utf-8") as f:
+            certs = json.load(f)
+        cbad = 0
+        for s in certs:
+            inst = read_instance(os.path.join(folder, f"stop_{s['m']}veh", s["instance"] + ".sop"))
+            ok, profit, lengths = check_solution(inst, s["routes"])
+            good = ok and profit == s["profit"] == s["ub0"] and lengths == s["route_lengths"]
+            cbad += not good
+            if not good:
+                print(f"certificate of {s['instance']} m={s['m']} FAILED: profit {profit}, UB0 {s['ub0']}")
+        print(f"{len(certs) - cbad} of {len(certs)} certificates of optimality verified")
+        bad += cbad
     # 3. table of best values
     with open(os.path.join(ROOT, "data", "best_known_values.csv"), encoding="utf-8") as f:
         table = list(csv.DictReader(f))
