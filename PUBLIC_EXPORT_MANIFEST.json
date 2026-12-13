@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T19:43:36Z",
+ "generated_at": "2026-12-13T06:15:36Z",
  "files": [
   {
    "path": ".gitattributes",
@@ -13,18 +13,18 @@
   },
   {
    "path": "README.md",
-   "bytes": 6345,
-   "sha256": "6e26ec1059428dcebad39dcd5a370f890775b57e976aa27d38314101c1f9bc91"
+   "bytes": 6622,
+   "sha256": "0973f0c6aaa81d0accf39af1630cccb3e3b8d8b7658645df4483c576c097e13e"
   },
   {
    "path": "data/ablation_granular_runs.csv",
-   "bytes": 4747,
-   "sha256": "6261e8b2087e5768d572efb553d19db38a522749bf8a2ed764a76017ab90fe78"
+   "bytes": 14612,
+   "sha256": "1d75d3a3eb6c164b8a158d578aef0e4759d78668cb60cc8e7283b5d80e8bf0b0"
   },
   {
    "path": "data/ablation_granular_summary.csv",
-   "bytes": 1871,
-   "sha256": "90fd6e1b3bfabfed134646f287d5505783c1b2e5a9f58ed3c85f2315f9c7f49e"
+   "bytes": 3202,
+   "sha256": "f26aab1b5f9e1832fdaffc756c0c6537b4dbed65cfbb9914c5dd804612984b0c"
   },
   {
    "path": "data/best_known_values.csv",
@@ -33,8 +33,8 @@
   },
   {
    "path": "data/cpu_gpu.csv",
-   "bytes": 1081,
-   "sha256": "796501a444f87fad62f094d4480711e857b9e6d4bc90d92a94cc900806c4981b"
+   "bytes": 1152,
+   "sha256": "522fe630a13a4cb1c3a23d3582f19b35e16b11ff8285795c986828c3931cf483"
   },
   {
    "path": "data/instances_manifest.csv",

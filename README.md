@@ -74,13 +74,15 @@ Operational Research* 321(1), 75–87. <https://doi.org/10.1016/j.ejor.2024.09.0
   times at which the run attains its final value and reaches and exceeds the LNS best (empty when it does not), steps
   per walker and elapsed time. Times are read when the host collects the walkers after every epoch of 1000 steps.
 - `data/ablation_granular_runs.csv` and `data/ablation_granular_summary.csv`: runs of CoPTS-OP with a candidate list
-  restricted to the 20 nearest customers, of other clusters, of the depot and of the visited customers, on a
-  stratified sample of 24 instances with seeds 1 to 3, and their comparison with the full list at equal time and
-  at equal number of steps.
+  restricted to the Gamma nearest customers, of other clusters, of the depot and of the visited customers (Gamma = 10,
+  20 and 40), on a stratified sample of 24 instances with seeds 1 to 3, and their comparison with the full
+  list: ratio of steps per walker and differences of the mean profits at equal time and at equal number of steps, in
+  percentage points of the LNS best (restricted minus full).
 - `data/same_state.csv`: the cost of one step with and without the reachability filter from identical states (the
   empty solution, a mid-search state and the best solution of a run), with the sizes of the candidate lists.
 - `data/cpu_gpu.csv`: one epoch of 1000 steps of the same search on the GPU and on the CPU from the same state, with
   identical decisions: identical walkers, times (medians, minima and maxima of repeated measurements from the same
-  state, every repetition ending in the same state) and throughput ratios.
+  state, every repetition ending in the same state) and throughput ratios, with the share of the kernel in the wall
+  time of the same epochs of a 200 s run, which adds the cooperation on the host.
 - `data/instances_manifest.csv` and `data/instances_source.json`: the instance files used and their source.
 - `PUBLIC_EXPORT_MANIFEST.json`: size and SHA-256 of every other file of this repository.
