@@ -19,6 +19,12 @@ neighborhood search (LNS) of Nguyen et al. (2025).
   is below it on 9; its mean exceeds the LNS mean on 60 instances.
 - Over both configurations and the extended runs, the best value exceeds the LNS best on 38 instances, equals it
   on 30 and is below it on 4.
+- The runs with a candidate list restricted to the Gamma nearest customers (see Contents) raised 2 of these values
+  further, kept apart from the counts above, which keep the run budget of the protocol:
+  201pr1002_RND_T60_p2 with 2 vehicles, from 48828 to 48899 (Gamma = 40, seed 1) and
+  217vm1084_RND_T40_p2 with 3 vehicles, from 50483 to 50516 (Gamma = 20, seed 1).
+  `solutions/restricted_list_best_solutions.json` gives their routes, and the last two columns of
+  `data/best_known_values.csv` give the best value over all experiments and its source.
 - 8 instances are solved to optimality: their best known value, the higher of the LNS best and the best value
   found here, equals the bound UB0, the sum of the profits of the clusters that have a customer whose round trip from
   the depot fits in the per-vehicle budget. On 6 of them the LNS best already equals UB0; on the other
@@ -34,9 +40,11 @@ Python 3.8 or later is required. Download the instances (see below) and run:
 python scripts/verify_solutions.py PATH/TO/stop_instances
 ```
 
-The script checks the size and SHA-256 of every instance file against `data/instances_manifest.csv`, recomputes the
-length of every route and the profit of every solution of `solutions/best_solutions.json` under the conventions
-below, and checks that the best values of `data/best_known_values.csv` are those of the verified solutions.
+The script checks the size and SHA-256 of every instance file against `data/instances_manifest.csv`; recomputes the
+length of every route and the profit of every solution in `solutions/` under the conventions below; recomputes the
+bound UB0 of every instance from its file, requires the profit of every certificate to equal it, and requires a
+certificate for each of the 8 instances whose best known value reaches UB0; and checks that the values of
+`data/best_known_values.csv` are those of the verified solutions and of the recomputed bounds.
 
 ### Conventions
 
@@ -67,9 +75,13 @@ Operational Research* 321(1), 75–87. <https://doi.org/10.1016/j.ejor.2024.09.0
   feasible solution with that profit (in all of them every customer is within reach, so UB0 is the total profit), with
   the budget, UB0, the LNS best, the best value of the runs and the source of the routes. For one instance the routes
   are those found for the instance that differs only in its profits (same vertices, clusters and budget).
+- `solutions/restricted_list_best_solutions.json`: the routes of the 2 values raised by the runs with a restricted
+  list, with the best value of the protocol, the LNS best, Gamma, the seed and the time at which the run reached the
+  value.
 - `data/best_known_values.csv`: one row per instance with the bound UB0, the LNS best, mean and time per run
   (Nguyen et al., 2025), the best value of CoPTS-OP at 200 s, the best value over both configurations and the extended
-  runs, its status against the LNS best, whether it is optimal, and the configurations that reached it.
+  runs, its status against the LNS best, whether it is optimal, and the configurations that reached it; the last two
+  columns give the best value over all experiments, the runs with a restricted list included, and its source.
 - `data/runs.csv`: one row per run of the two configurations (772 runs): best value, LNS best and mean, the first
   times at which the run attains its final value and reaches and exceeds the LNS best (empty when it does not), steps
   per walker and elapsed time. Times are read when the host collects the walkers after every epoch of 1000 steps.

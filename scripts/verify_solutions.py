@@ -4,11 +4,16 @@ usage: python scripts/verify_solutions.py INSTANCE_DIR
 INSTANCE_DIR is the folder stop_instances of the benchmark of Nguyen et al. (2025), with the subfolders stop_2veh and
 stop_3veh. The script
 1. checks the size and SHA-256 of every instance file listed in data/instances_manifest.csv;
-2. recomputes the length of every route and the collected profit of every solution of solutions/best_solutions.json:
-   distances are Euclidean distances rounded up (CEIL_2D; EUC_2D and ATT are also supported), every route starts and
-   ends at the depot (vertex 1, omitted in the files), its length is at most TMAX, there are at most VEHICLES routes,
-   no customer is visited twice and the profit of a cluster is collected once;
-3. checks that the best values of data/best_known_values.csv are those of the verified solutions.
+2. recomputes the length of every route and the collected profit of every solution of solutions/best_solutions.json,
+   solutions/restricted_list_best_solutions.json and solutions/certificates.json: distances are Euclidean distances
+   rounded up (CEIL_2D; EUC_2D and ATT are also supported), every route starts and ends at the depot (vertex 1,
+   omitted in the files), its length is at most TMAX, there are at most VEHICLES routes, no customer is visited twice
+   and the profit of a cluster is collected once;
+3. recomputes from every instance file the bound UB0, the sum of the profits of the clusters that have a customer whose
+   round trip from the depot fits in TMAX; requires the profit of every certificate to equal it, and requires one
+   certificate for every instance whose best known value (the higher of the LNS best and the best value found here)
+   reaches UB0, EXPECTED_CERTIFICATES in all;
+4. checks that the values of data/best_known_values.csv are those of the verified solutions and the recomputed bounds.
 It exits with status 1 if any check fails.
 """
 import csv
@@ -19,6 +24,7 @@ import os
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+EXPECTED_CERTIFICATES = 8  # instances solved to optimality in the manuscript
 
 
 def read_instance(path):
@@ -86,6 +92,13 @@ def check_solution(inst, routes):
     return ok, profit, lengths
 
 
+def ub0(inst):
+    """Bound UB0: the profits of the clusters that have a customer whose round trip from the depot fits in TMAX."""
+    reach = {inst["cluster_of"][v] for v in range(1, inst["n"])
+             if dist(inst, 0, v) + dist(inst, v, 0) <= inst["tmax"]}
+    return sum(inst["profit"][c] for c in reach - {0, None})
+
+
 def sha256(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -111,44 +124,77 @@ def main():
             print(f"instance file {row['path']} differs from the manifest")
             bad += 1
     print(f"{len(manifest) - bad} of {len(manifest)} instance files match the manifest")
-    # 2. solutions
-    with open(os.path.join(ROOT, "solutions", "best_solutions.json"), encoding="utf-8") as f:
-        sols = json.load(f)
-    verified, nbad = {}, 0
-    for s in sols:
-        inst = read_instance(os.path.join(folder, f"stop_{s['m']}veh", s["instance"] + ".sop"))
-        ok, profit, lengths = check_solution(inst, s["routes"])
-        good = ok and profit == s["profit"] and lengths == s["route_lengths"]
-        nbad += not good
-        if good:
-            verified[(s["instance"], int(s["m"]))] = profit
-        else:
-            print(f"solution of {s['instance']} m={s['m']} FAILED: profit {profit} (stated {s['profit']}), "
-                  f"lengths {lengths}, budget {inst['tmax']:.0f}")
-    print(f"{len(sols) - nbad} of {len(sols)} solutions verified")
-    bad += nbad
-    # 2b. certificates of the optimal values: feasible solutions whose profit equals the bound UB0
-    cpath = os.path.join(ROOT, "solutions", "certificates.json")
-    if os.path.exists(cpath):
-        with open(cpath, encoding="utf-8") as f:
-            certs = json.load(f)
-        cbad = 0
-        for s in certs:
-            inst = read_instance(os.path.join(folder, f"stop_{s['m']}veh", s["instance"] + ".sop"))
+    cache = {}
+
+    def instance(name, m):
+        key = (name, int(m))
+        if key not in cache:
+            inst = read_instance(os.path.join(folder, f"stop_{int(m)}veh", name + ".sop"))
+            cache[key] = (inst, ub0(inst))
+        return cache[key]
+
+    # 2. solutions: best values of the protocol, values raised by the runs with a restricted list, and certificates
+    #    of the optimal values, whose profit must equal the bound UB0 recomputed from the instance file
+    def verify(name, label, plural):
+        path = os.path.join(ROOT, "solutions", name)
+        if not os.path.exists(path):
+            print(f"missing file solutions/{name}")
+            return {}, 1
+        with open(path, encoding="utf-8") as f:
+            sols = json.load(f)
+        verified, nbad = {}, 0
+        for s in sols:
+            inst, u = instance(s["instance"], s["m"])
             ok, profit, lengths = check_solution(inst, s["routes"])
-            good = ok and profit == s["profit"] == s["ub0"] and lengths == s["route_lengths"]
-            cbad += not good
-            if not good:
-                print(f"certificate of {s['instance']} m={s['m']} FAILED: profit {profit}, UB0 {s['ub0']}")
-        print(f"{len(certs) - cbad} of {len(certs)} certificates of optimality verified")
-        bad += cbad
-    # 3. table of best values
+            good = ok and profit == s["profit"] and lengths == s["route_lengths"]
+            if "ub0" in s:
+                good = good and profit == u == s["ub0"]
+            nbad += not good
+            if good:
+                verified[(s["instance"], int(s["m"]))] = profit
+            else:
+                print(f"{label} of {s['instance']} m={s['m']} FAILED: profit {profit} (stated {s['profit']}), "
+                      f"lengths {lengths}, budget {inst['tmax']:.0f}"
+                      + (f", UB0 {u:.0f} (stated {s['ub0']})" if "ub0" in s else ""))
+        print(f"{len(sols) - nbad} of {len(sols)} {plural} verified")
+        return verified, nbad
+
+    best, nbad = verify("best_solutions.json", "solution", "solutions")
+    bad += nbad
+    restricted, nbad = verify("restricted_list_best_solutions.json", "solution of a run with a restricted list",
+                              "solutions of the runs with a restricted list")
+    bad += nbad
+    certs, nbad = verify("certificates.json", "certificate of optimality", "certificates of optimality")
+    bad += nbad
+    # 3. and 4. table of best values, bound UB0 and certificates
     with open(os.path.join(ROOT, "data", "best_known_values.csv"), encoding="utf-8") as f:
         table = list(csv.DictReader(f))
-    mism = [r["instance"] for r in table
-            if verified.get((r["instance"], int(r["m"]))) != float(r["best_value"])]
-    print(f"{len(table) - len(mism)} of {len(table)} rows of data/best_known_values.csv agree with the solutions")
+    mism, optimal = [], set()
+    for r in table:
+        k = (r["instance"], int(r["m"]))
+        u = instance(*k)[1]
+        if float(r["ub0"]) != u:
+            mism.append(f"{k[0]} m={k[1]}: ub0 {r['ub0']}, recomputed {u:g}")
+        if best.get(k) != float(r["best_value"]):
+            mism.append(f"{k[0]} m={k[1]}: best_value {r['best_value']}, verified {best.get(k)}")
+        if (r["best_value_equals_ub0"] == "yes") != (float(r["best_value"]) >= u):
+            mism.append(f"{k[0]} m={k[1]}: best_value_equals_ub0 {r['best_value_equals_ub0']}")
+        top = max(best.get(k, -1), restricted.get(k, -1))
+        if float(r["best_value_all_experiments"]) != top:
+            mism.append(f"{k[0]} m={k[1]}: best_value_all_experiments {r['best_value_all_experiments']}, verified {top}")
+        if max(float(r["lns_best"]), top) >= u:
+            optimal.add(k)
+    for line in mism:
+        print("data/best_known_values.csv:", line)
+    print(f"{len(table) - len({m.split(':')[0] for m in mism})} of {len(table)} rows of data/best_known_values.csv "
+          f"agree with the verified solutions and the recomputed bounds")
     bad += len(mism)
+    missing, extra = sorted(optimal - set(certs)), sorted(set(certs) - optimal)
+    cert_ok = not missing and not extra and len(optimal) == EXPECTED_CERTIFICATES
+    print(f"{len(optimal)} instances have a best known value equal to UB0 and {len(certs)} verified certificates "
+          f"(expected {EXPECTED_CERTIFICATES}): {'OK' if cert_ok else 'FAILED'}"
+          + (f"; without certificate {missing}" if missing else "") + (f"; not optimal {extra}" if extra else ""))
+    bad += not cert_ok
     sys.exit(1 if bad else 0)
 
 

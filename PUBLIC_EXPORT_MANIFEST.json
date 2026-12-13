@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T06:15:36Z",
+ "generated_at": "2026-12-13T19:57:13Z",
  "files": [
   {
    "path": ".gitattributes",
@@ -13,8 +13,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 6622,
-   "sha256": "0973f0c6aaa81d0accf39af1630cccb3e3b8d8b7658645df4483c576c097e13e"
+   "bytes": 7750,
+   "sha256": "eafe33aa58aee5edc6bb97355ef4a1616d1b138657ff2c1e723ef958e0efa211"
   },
   {
    "path": "data/ablation_granular_runs.csv",
@@ -28,8 +28,8 @@
   },
   {
    "path": "data/best_known_values.csv",
-   "bytes": 8303,
-   "sha256": "e8cc2b63ddc099b148d1ed569d5db6b9548b72197735c55e316adf20a987d8c2"
+   "bytes": 9427,
+   "sha256": "6480eab99d6a6bc5ff3ee887b8a7cb5519e3ae84a321fed141fe5b4eb86134a3"
   },
   {
    "path": "data/cpu_gpu.csv",
@@ -58,8 +58,8 @@
   },
   {
    "path": "scripts/verify_solutions.py",
-   "bytes": 6565,
-   "sha256": "776cf1b673193c64d49654d4b499b18d957328dd315279b2b13b048a2272e52f"
+   "bytes": 9266,
+   "sha256": "4c2c69fbecc8695fcd84e5ee73eacd61f3e72590b2fee3c850bf94785dc6166a"
   },
   {
    "path": "solutions/best_solutions.json",
@@ -70,6 +70,11 @@
    "path": "solutions/certificates.json",
    "bytes": 18408,
    "sha256": "36aeaeab65447374d939dd092921de349fa866aa1f3594b5ec263f5e38232d36"
+  },
+  {
+   "path": "solutions/restricted_list_best_solutions.json",
+   "bytes": 3725,
+   "sha256": "bc2a55be559a692e4c284aa28eb4a64f7d363ebff3f896e69e25e2abc52351e3"
   }
  ]
 }
