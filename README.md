@@ -98,3 +98,9 @@ Operational Research* 321(1), 75–87. <https://doi.org/10.1016/j.ejor.2024.09.0
   time of the same epochs of a 200 s run, which adds the cooperation on the host.
 - `data/instances_manifest.csv` and `data/instances_source.json`: the instance files used and their source.
 - `PUBLIC_EXPORT_MANIFEST.json`: size and SHA-256 of every other file of this repository.
+
+## License
+
+The contents of this repository are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (see `LICENSE`). The instance files are not included; they
+remain under the terms of their source.

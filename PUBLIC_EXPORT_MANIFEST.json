@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T19:57:13Z",
+ "generated_at": "2026-12-18T16:14:03Z",
  "files": [
   {
    "path": ".gitattributes",
@@ -12,9 +12,14 @@
    "sha256": "0be93a0b104617cdc3ba43036d17a580925c6cb7d9ab87d30a4458d5353a35c6"
   },
   {
+   "path": "LICENSE",
+   "bytes": 18657,
+   "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+  },
+  {
    "path": "README.md",
-   "bytes": 7750,
-   "sha256": "eafe33aa58aee5edc6bb97355ef4a1616d1b138657ff2c1e723ef958e0efa211"
+   "bytes": 7971,
+   "sha256": "4882ae790f7ff70873c0c44d64f498581cb2b681585524492c76e99cbd36a85d"
   },
   {
    "path": "data/ablation_granular_runs.csv",
