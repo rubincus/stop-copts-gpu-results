@@ -4,13 +4,13 @@ instance,m,cluster_type,budget_factor_pct,profit_type,vertices,clusters,ub0,lns_
 201pr1002_RND_T60_p1,2,random,60,p1,1002,200,1001,963,952.9,332.917,954,958,below,no,CoPTS-OP,600,958,protocol
 201pr1002_RND_T60_p2,2,random,60,p2,1002,200,50583,48574,48354.7,315.522,48563,48828,above,no,without_filter,600,48899,restricted_list_gamma40_seed1
 201pr1002_RND_T80_p1,2,random,80,p1,1002,200,1001,1001,1000.9,207.055,1001,1001,equal,yes,CoPTS-OP;without_filter,200,1001,protocol
-201pr1002_RND_T80_p2,2,random,80,p2,1002,200,50583,50583,50573.5,230.169,50579,50579,below,no,CoPTS-OP;without_filter,200,50579,protocol
+201pr1002_RND_T80_p2,2,random,80,p2,1002,200,50583,50583,50573.5,230.169,50579,50579,below,no,CoPTS-OP;without_filter,200,50583,routes_found_for_201pr1002_RND_T80_p1
 201pr1002_T40_p1,2,geographic,40,p1,1002,200,621,400,397.8,205.968,400,400,equal,no,CoPTS-OP;without_filter,200,400,protocol
 201pr1002_T40_p2,2,geographic,40,p2,1002,200,31385,20071,19946,191.928,20071,20071,equal,no,CoPTS-OP;without_filter,200,20071,protocol
 201pr1002_T60_p1,2,geographic,60,p1,1002,200,1001,659,655.8,315.92,659,659,equal,no,CoPTS-OP;without_filter,200,659,protocol
 201pr1002_T60_p2,2,geographic,60,p2,1002,200,50583,33307,33162.1,497.041,33469,33469,above,no,CoPTS-OP;without_filter,200,33469,protocol
 201pr1002_T80_p1,2,geographic,80,p1,1002,200,1001,872,860.8,484.409,862,874,above,no,without_filter,200,874,protocol
-201pr1002_T80_p2,2,geographic,80,p2,1002,200,50583,44132,43562.3,525.5,43878,43880,below,no,CoPTS-OP,600,43880,protocol
+201pr1002_T80_p2,2,geographic,80,p2,1002,200,50583,44132,43562.3,525.5,43878,43880,below,no,CoPTS-OP,600,44192,routes_found_for_201pr1002_T80_p1
 212u1060_RND_T40_p1,2,random,40,p1,1060,212,1038,940,935.1,1000.63,939,940,equal,no,CoPTS-OP,600,940,protocol
 212u1060_RND_T40_p2,2,random,40,p2,1060,212,52621,47728,47611.6,1010.82,47685,47728,equal,no,CoPTS-OP,600,47728,protocol
 212u1060_RND_T60_p1,2,random,60,p1,1060,212,1058,1045,1042.1,615.798,1046,1047,above,no,CoPTS-OP,600,1047,protocol
@@ -22,7 +22,7 @@ instance,m,cluster_type,budget_factor_pct,profit_type,vertices,clusters,ub0,lns_
 212u1060_T60_p1,2,geographic,60,p1,1060,212,1057,704,696.8,541.096,698,705,above,no,without_filter,200,705,protocol
 212u1060_T60_p2,2,geographic,60,p2,1060,212,53414,35481,35031.3,686.508,35585,35585,above,no,CoPTS-OP,200,35585,protocol
 212u1060_T80_p1,2,geographic,80,p1,1060,212,1059,965,958.3,573.315,966,971,above,no,without_filter,600,971,protocol
-212u1060_T80_p2,2,geographic,80,p2,1060,212,53548,48975,48465.5,568.441,48793,48960,below,no,without_filter,600,48960,protocol
+212u1060_T80_p2,2,geographic,80,p2,1060,212,53548,48975,48465.5,568.441,48793,48960,below,no,without_filter,600,48989,routes_found_for_212u1060_T80_p1
 217vm1084_RND_T40_p1,2,random,40,p1,1084,217,1080,1029,1028.3,757.655,1029,1029,equal,no,CoPTS-OP;without_filter,200,1029,protocol
 217vm1084_RND_T40_p2,2,random,40,p2,1084,217,54559,51972,51819.4,700.688,51972,51990,above,no,without_filter,600,51990,protocol
 217vm1084_RND_T60_p1,2,random,60,p1,1084,217,1083,1080,1075.3,557.854,1080,1080,equal,no,CoPTS-OP;without_filter,200,1080,protocol
@@ -47,9 +47,9 @@ instance,m,cluster_type,budget_factor_pct,profit_type,vertices,clusters,ub0,lns_
 201pr1002_T60_p2,3,geographic,60,p2,1002,200,31385,25219,25133.2,280.22,25240,25240,above,no,CoPTS-OP;without_filter,200,25240,protocol
 201pr1002_T80_p1,3,geographic,80,p1,1002,200,935,709,704.2,475.249,709,709,equal,no,CoPTS-OP;without_filter,200,709,protocol
 201pr1002_T80_p2,3,geographic,80,p2,1002,200,47347,35996,35695.8,527.265,36064,36064,above,no,CoPTS-OP;without_filter,200,36064,protocol
-212u1060_RND_T40_p1,3,random,40,p1,1060,212,994,855,851.5,834.708,866,866,above,no,CoPTS-OP,200,866,protocol
+212u1060_RND_T40_p1,3,random,40,p1,1060,212,994,855,851.5,834.708,866,866,above,no,CoPTS-OP,200,867,routes_found_for_212u1060_RND_T40_p2
 212u1060_RND_T40_p2,3,random,40,p2,1060,212,50251,43832,43182.6,733.907,44121,44121,above,no,CoPTS-OP,200,44121,protocol
-212u1060_RND_T60_p1,3,random,60,p1,1060,212,1038,1015,1011.4,747.293,1016,1016,above,no,CoPTS-OP;without_filter,200,1016,protocol
+212u1060_RND_T60_p1,3,random,60,p1,1060,212,1038,1015,1011.4,747.293,1016,1016,above,no,CoPTS-OP;without_filter,200,1017,routes_found_for_212u1060_RND_T60_p2
 212u1060_RND_T60_p2,3,random,60,p2,1060,212,52621,51429,51171.3,603.749,51575,51575,above,no,CoPTS-OP,200,51575,protocol
 212u1060_RND_T80_p1,3,random,80,p1,1060,212,1057,1053,1052.2,515.619,1056,1056,above,no,CoPTS-OP;without_filter,200,1056,protocol
 212u1060_RND_T80_p2,3,random,80,p2,1060,212,53442,53310,53274.9,493.022,53422,53422,above,no,CoPTS-OP,200,53422,protocol

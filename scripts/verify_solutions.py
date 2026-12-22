@@ -5,10 +5,10 @@ INSTANCE_DIR is the folder stop_instances of the benchmark of Nguyen et al. (202
 stop_3veh. The script
 1. checks the size and SHA-256 of every instance file listed in data/instances_manifest.csv;
 2. recomputes the length of every route and the collected profit of every solution of solutions/best_solutions.json,
-   solutions/restricted_list_best_solutions.json and solutions/certificates.json: distances are Euclidean distances
-   rounded up (CEIL_2D; EUC_2D and ATT are also supported), every route starts and ends at the depot (vertex 1,
-   omitted in the files), its length is at most TMAX, there are at most VEHICLES routes, no customer is visited twice
-   and the profit of a cluster is collected once;
+   solutions/restricted_list_best_solutions.json, solutions/transferred_solutions.json and solutions/certificates.json:
+   distances are Euclidean distances rounded up (CEIL_2D; EUC_2D and ATT are also supported), every route starts and
+   ends at the depot (vertex 1, omitted in the files), its length is at most TMAX, there are at most VEHICLES routes,
+   no customer is visited twice and the profit of a cluster is collected once;
 3. recomputes from every instance file the bound UB0, the sum of the profits of the clusters that have a customer whose
    round trip from the depot fits in TMAX; requires the profit of every certificate to equal it, and requires one
    certificate for every instance whose best known value (the higher of the LNS best and the best value found here)
@@ -133,8 +133,9 @@ def main():
             cache[key] = (inst, ub0(inst))
         return cache[key]
 
-    # 2. solutions: best values of the protocol, values raised by the runs with a restricted list, and certificates
-    #    of the optimal values, whose profit must equal the bound UB0 recomputed from the instance file
+    # 2. solutions: best values of the protocol, values raised by the runs with a restricted list and by the routes of
+    #    the instance with the other profit type, and certificates of the optimal values, whose profit must equal the
+    #    bound UB0 recomputed from the instance file
     def verify(name, label, plural):
         path = os.path.join(ROOT, "solutions", name)
         if not os.path.exists(path):
@@ -164,6 +165,9 @@ def main():
     restricted, nbad = verify("restricted_list_best_solutions.json", "solution of a run with a restricted list",
                               "solutions of the runs with a restricted list")
     bad += nbad
+    transferred, nbad = verify("transferred_solutions.json", "solution found for the other profit type",
+                               "solutions found for the other profit type")
+    bad += nbad
     certs, nbad = verify("certificates.json", "certificate of optimality", "certificates of optimality")
     bad += nbad
     # 3. and 4. table of best values, bound UB0 and certificates
@@ -179,7 +183,7 @@ def main():
             mism.append(f"{k[0]} m={k[1]}: best_value {r['best_value']}, verified {best.get(k)}")
         if (r["best_value_equals_ub0"] == "yes") != (float(r["best_value"]) >= u):
             mism.append(f"{k[0]} m={k[1]}: best_value_equals_ub0 {r['best_value_equals_ub0']}")
-        top = max(best.get(k, -1), restricted.get(k, -1))
+        top = max(best.get(k, -1), restricted.get(k, -1), transferred.get(k, -1))
         if float(r["best_value_all_experiments"]) != top:
             mism.append(f"{k[0]} m={k[1]}: best_value_all_experiments {r['best_value_all_experiments']}, verified {top}")
         if max(float(r["lns_best"]), top) >= u:

@@ -23,8 +23,19 @@ neighborhood search (LNS) of Nguyen et al. (2025).
   further, kept apart from the counts above, which keep the run budget of the protocol:
   201pr1002_RND_T60_p2 with 2 vehicles, from 48828 to 48899 (Gamma = 40, seed 1) and
   217vm1084_RND_T40_p2 with 3 vehicles, from 50483 to 50516 (Gamma = 20, seed 1).
-  `solutions/restricted_list_best_solutions.json` gives their routes, and the last two columns of
-  `data/best_known_values.csv` give the best value over all experiments and its source.
+  `solutions/restricted_list_best_solutions.json` gives their routes.
+- The instances of the two profit types, p1 and p2, differ only in the profits: the vertices, the clusters and the
+  budget are the same, so the routes found for one are feasible for the other. Valued in this way, the routes of all
+  runs raise the best value of 5 instances, also kept apart from the counts above:
+  201pr1002_T80_p2 with 2 vehicles, from 43880 to 44192 (LNS best 44132);
+  201pr1002_RND_T80_p2 with 2 vehicles, from 50579 to 50583 (LNS best 50583);
+  212u1060_T80_p2 with 2 vehicles, from 48960 to 48989 (LNS best 48975);
+  212u1060_RND_T40_p1 with 3 vehicles, from 866 to 867 (LNS best 855);
+  212u1060_RND_T60_p1 with 3 vehicles, from 1016 to 1017 (LNS best 1015).
+  `solutions/transferred_solutions.json` gives these routes.
+- With the values of the last two points, the best value exceeds the LNS best on 40 instances, equals it on
+  31 and is below it on 1; the last two columns of `data/best_known_values.csv` give this value for every
+  instance and its source.
 - 8 instances are solved to optimality: their best known value, the higher of the LNS best and the best value
   found here, equals the bound UB0, the sum of the profits of the clusters that have a customer whose round trip from
   the depot fits in the per-vehicle budget. On 6 of them the LNS best already equals UB0; on the other
@@ -78,10 +89,14 @@ Operational Research* 321(1), 75–87. <https://doi.org/10.1016/j.ejor.2024.09.0
 - `solutions/restricted_list_best_solutions.json`: the routes of the 2 values raised by the runs with a restricted
   list, with the best value of the protocol, the LNS best, Gamma, the seed and the time at which the run reached the
   value.
+- `solutions/transferred_solutions.json`: the routes of the 5 values raised by the routes found for the instance
+  with the other profit type, with the best value of the runs on the instance itself, the LNS best, and the instance,
+  configuration, Gamma (null without a restricted list), seed and time limit of the run that found the routes.
 - `data/best_known_values.csv`: one row per instance with the bound UB0, the LNS best, mean and time per run
   (Nguyen et al., 2025), the best value of CoPTS-OP at 200 s, the best value over both configurations and the extended
   runs, its status against the LNS best, whether it is optimal, and the configurations that reached it; the last two
-  columns give the best value over all experiments, the runs with a restricted list included, and its source.
+  columns give the best value over all experiments, with the runs with a restricted list and the routes of the instance
+  with the other profit type, and its source.
 - `data/runs.csv`: one row per run of the two configurations (772 runs): best value, LNS best and mean, the first
   times at which the run attains its final value and reaches and exceeds the LNS best (empty when it does not), steps
   per walker and elapsed time. Times are read when the host collects the walkers after every epoch of 1000 steps.
@@ -90,12 +105,19 @@ Operational Research* 321(1), 75–87. <https://doi.org/10.1016/j.ejor.2024.09.0
   20 and 40), on a stratified sample of 24 instances with seeds 1 to 3, and their comparison with the full
   list: ratio of steps per walker and differences of the mean profits at equal time and at equal number of steps, in
   percentage points of the LNS best (restricted minus full).
+- `data/ablation_granular_matched_steps.csv`: for every run with a restricted list, the steps per walker of the run of
+  the full list with the same seed and the best profit of both runs at that number of steps. An improvement at the last
+  matched step counts; the step and the profit of the next improvement, empty when there is none, show how close it is.
 - `data/same_state.csv`: the cost of one step with and without the reachability filter from identical states (the
-  empty solution, a mid-search state and the best solution of a run), with the sizes of the candidate lists.
+  empty solution, a mid-search state and the best solution of a run), with the sizes of the candidate lists and, for
+  each of the two, the number of items of the step (insertions, customers visited, swaps with candidates and exchanges
+  between routes) and the clock cycles of its evaluation phase and of the whole step, averaged over the walkers.
 - `data/cpu_gpu.csv`: one epoch of 1000 steps of the same search on the GPU and on the CPU from the same state, with
   identical decisions: identical walkers, times (medians, minima and maxima of repeated measurements from the same
   state, every repetition ending in the same state) and throughput ratios, with the share of the kernel in the wall
-  time of the same epochs of a 200 s run, which adds the cooperation on the host.
+  time of the same epochs of a 200 s run, which adds the cooperation on the host. The epoch was also run one step at a
+  time on both devices; the last two columns give the number of walker states compared, one per walker and step, and
+  how many differ in any array.
 - `data/instances_manifest.csv` and `data/instances_source.json`: the instance files used and their source.
 - `PUBLIC_EXPORT_MANIFEST.json`: size and SHA-256 of every other file of this repository.
 

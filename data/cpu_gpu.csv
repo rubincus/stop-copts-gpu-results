@@ -1,7 +1,7 @@
-instance,m,walkers,steps,walkers_with_identical_final_state,all_arrays_identical,repetitions,gpu_time_s_without_fma_median,gpu_time_s_without_fma_min,gpu_time_s_without_fma_max,gpu_time_s_with_fma_median,cpu_time_s_32_threads_median,cpu_time_s_32_threads_min,cpu_time_s_32_threads_max,cpu_time_s_one_thread_one_walker_median,ratio_gpu_to_cpu_32_threads,ratio_gpu_to_one_thread_times_walkers,kernel_share_of_wall_time_200s_run
-201pr1002_T40_p2,3,168,1000,168,yes,10,0.061683,0.061491,0.062639,0.061463,0.872,0.850,0.876,0.0790,14.137,215.16,0.889
-201pr1002_T80_p2,2,168,1000,168,yes,10,0.452367,0.448529,0.454147,0.451656,6.629,6.558,6.706,0.5735,14.653,212.99,0.974
-212u1060_RND_T60_p2,3,168,1000,168,yes,10,0.306735,0.306222,0.312453,0.306544,4.562,4.503,4.777,0.4175,14.873,228.67,0.947
-212u1060_T60_p1,2,168,1000,168,yes,10,0.552361,0.537977,0.591122,0.546014,9.200,9.065,9.376,0.9045,16.656,275.10,0.979
-217vm1084_RND_T40_p1,3,168,1000,168,yes,10,0.375719,0.375570,0.380855,0.375587,4.905,4.829,4.965,0.4240,13.055,189.59,0.965
-217vm1084_T80_p1,2,168,1000,168,yes,10,0.464557,0.455725,0.519857,0.484894,6.720,6.511,6.811,0.6365,14.466,230.18,0.973
+instance,m,walkers,steps,walkers_with_identical_final_state,all_arrays_identical,repetitions,gpu_time_s_without_fma_median,gpu_time_s_without_fma_min,gpu_time_s_without_fma_max,gpu_time_s_with_fma_median,cpu_time_s_32_threads_median,cpu_time_s_32_threads_min,cpu_time_s_32_threads_max,cpu_time_s_one_thread_one_walker_median,ratio_gpu_to_cpu_32_threads,ratio_gpu_to_one_thread_times_walkers,kernel_share_of_wall_time_200s_run,walker_states_compared_after_single_steps,walker_states_with_any_difference
+201pr1002_T40_p2,3,168,1000,168,yes,10,0.061683,0.061491,0.062639,0.061463,0.872,0.850,0.876,0.0790,14.137,215.16,0.889,168000,0
+201pr1002_T80_p2,2,168,1000,168,yes,10,0.452367,0.448529,0.454147,0.451656,6.629,6.558,6.706,0.5735,14.653,212.99,0.974,168000,0
+212u1060_RND_T60_p2,3,168,1000,168,yes,10,0.306735,0.306222,0.312453,0.306544,4.562,4.503,4.777,0.4175,14.873,228.67,0.947,168000,0
+212u1060_T60_p1,2,168,1000,168,yes,10,0.552361,0.537977,0.591122,0.546014,9.200,9.065,9.376,0.9045,16.656,275.10,0.979,168000,0
+217vm1084_RND_T40_p1,3,168,1000,168,yes,10,0.375719,0.375570,0.380855,0.375587,4.905,4.829,4.965,0.4240,13.055,189.59,0.965,168000,0
+217vm1084_T80_p1,2,168,1000,168,yes,10,0.464557,0.455725,0.519857,0.484894,6.720,6.511,6.811,0.6365,14.466,230.18,0.973,168000,0
