@@ -26,7 +26,7 @@ neighborhood search (LNS) of Nguyen et al. (2025).
   `solutions/restricted_list_best_solutions.json` gives their routes.
 - The instances of the two profit types, p1 and p2, differ only in the profits: the vertices, the clusters and the
   budget are the same, so the routes found for one are feasible for the other. Valued in this way, the routes of all
-  runs raise the best value of 5 instances, also kept apart from the counts above:
+  runs (`solutions/run_solutions.json`) raise the best value of 5 instances, also kept apart from the counts above:
   201pr1002_T80_p2 with 2 vehicles, from 43880 to 44192 (LNS best 44132);
   201pr1002_RND_T80_p2 with 2 vehicles, from 50579 to 50583 (LNS best 50583);
   212u1060_T80_p2 with 2 vehicles, from 48960 to 48989 (LNS best 48975);
@@ -54,8 +54,10 @@ python scripts/verify_solutions.py PATH/TO/stop_instances
 The script checks the size and SHA-256 of every instance file against `data/instances_manifest.csv`; recomputes the
 length of every route and the profit of every solution in `solutions/` under the conventions below; recomputes the
 bound UB0 of every instance from its file, requires the profit of every certificate to equal it, and requires a
-certificate for each of the 8 instances whose best known value reaches UB0; and checks that the values of
-`data/best_known_values.csv` are those of the verified solutions and of the recomputed bounds.
+certificate for each of the 8 instances whose best known value reaches UB0; checks that the values of
+`data/best_known_values.csv` are those of the verified solutions and of the recomputed bounds; and checks that the best
+solution of every run has the profit of its row in the tables of runs and that the routes of all runs, valued on the
+instance with the other profit type, give the values of `solutions/transferred_solutions.json`.
 
 ### Conventions
 
@@ -92,6 +94,9 @@ Operational Research* 321(1), 75–87. <https://doi.org/10.1016/j.ejor.2024.09.0
 - `solutions/transferred_solutions.json`: the routes of the 5 values raised by the routes found for the instance
   with the other profit type, with the best value of the runs on the instance itself, the LNS best, and the instance,
   configuration, Gamma (null without a restricted list), seed and time limit of the run that found the routes.
+- `solutions/run_solutions.json`: the best solution of each of the 988 runs of `data/runs.csv` and
+  `data/ablation_granular_runs.csv`, with the configuration, Gamma (null without a restricted list), seed and time limit
+  of the run.
 - `data/best_known_values.csv`: one row per instance with the bound UB0, the LNS best, mean and time per run
   (Nguyen et al., 2025), the best value of CoPTS-OP at 200 s, the best value over both configurations and the extended
   runs, its status against the LNS best, whether it is optimal, and the configurations that reached it; the last two

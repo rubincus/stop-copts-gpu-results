@@ -13,7 +13,10 @@ stop_3veh. The script
    round trip from the depot fits in TMAX; requires the profit of every certificate to equal it, and requires one
    certificate for every instance whose best known value (the higher of the LNS best and the best value found here)
    reaches UB0, EXPECTED_CERTIFICATES in all;
-4. checks that the values of data/best_known_values.csv are those of the verified solutions and the recomputed bounds.
+4. checks that the values of data/best_known_values.csv are those of the verified solutions and the recomputed bounds;
+5. checks that the best solution of every run, in solutions/run_solutions.json, is feasible and has the profit of its row
+   in data/runs.csv or data/ablation_granular_runs.csv, and values its routes on the instance with the other profit type
+   (p1 for p2 and p2 for p1: same vertices, clusters and budget), which must give solutions/transferred_solutions.json.
 It exits with status 1 if any check fails.
 """
 import csv
@@ -105,6 +108,11 @@ def sha256(path):
         for block in iter(lambda: f.read(1 << 20), b""):
             h.update(block)
     return h.hexdigest()
+
+
+def other_profit_type(name):
+    """Name of the instance with the same vertices, clusters and budget and the other profit type."""
+    return name[:-1] + {"1": "2", "2": "1"}[name[-1]]
 
 
 def main():
@@ -199,6 +207,36 @@ def main():
           f"(expected {EXPECTED_CERTIFICATES}): {'OK' if cert_ok else 'FAILED'}"
           + (f"; without certificate {missing}" if missing else "") + (f"; not optimal {extra}" if extra else ""))
     bad += not cert_ok
+    # 5. best solution of every run, and its value on the instance with the other profit type
+    records = {}
+    with open(os.path.join(ROOT, "data", "runs.csv"), encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            records[(r["instance"], int(r["m"]), r["configuration"], None, int(r["time_limit_s"]),
+                     int(r["seed"]))] = int(r["best_profit"])
+    with open(os.path.join(ROOT, "data", "ablation_granular_runs.csv"), encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            records[(r["instance"], int(r["m"]), "CoPTS-OP_restricted_list", int(r["gamma"]), 200,
+                     int(r["seed"]))] = int(r["best_profit"])
+    with open(os.path.join(ROOT, "solutions", "run_solutions.json"), encoding="utf-8") as f:
+        sols = json.load(f)
+    own, other, nbad = {}, {}, 0
+    for s in sols:
+        k, twin = (s["instance"], int(s["m"])), (other_profit_type(s["instance"]), int(s["m"]))
+        run = k + (s["configuration"], s["gamma"], int(s["time_limit_s"]), int(s["seed"]))
+        ok, profit, lengths = check_solution(instance(*k)[0], s["routes"])
+        feasible, value, _ = check_solution(instance(*twin)[0], s["routes"])
+        good = (ok and feasible and profit == s["profit"] == records.pop(run, None)
+                and lengths == s["route_lengths"])
+        if not good:
+            print(f"solution of the run {run} FAILED: profit {profit} (stated {s['profit']}), lengths {lengths}")
+        nbad += not good
+        own[k], other[twin] = max(own.get(k, -1), profit), max(other.get(twin, -1), value)
+    print(f"{len(sols) - nbad} of {len(sols)} solutions of the runs verified, with the profits of the tables of runs"
+          + (f"; {len(records)} runs without a solution" if records else ""))
+    raised = {k: v for k, v in other.items() if v > own.get(k, -1)}
+    print(f"{len(raised)} instances raised by the routes found for the other profit type: "
+          f"{'the values of solutions/transferred_solutions.json' if raised == transferred else 'FAILED'}")
+    bad += nbad + len(records) + (raised != transferred)
     sys.exit(1 if bad else 0)
 
 

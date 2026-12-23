@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T19:12:05Z",
+ "generated_at": "2026-12-23T12:44:47Z",
  "files": [
   {
    "path": ".gitattributes",
@@ -18,8 +18,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 10025,
-   "sha256": "515f025a525f74a25b56f09f40ab431ece961070b890bfd545af6702a410dfe8"
+   "bytes": 10526,
+   "sha256": "668a8805b4f7e6b7ff8e911ad830da6314bc73dd94d318556dea8f76a0445de4"
   },
   {
    "path": "data/ablation_granular_matched_steps.csv",
@@ -68,8 +68,8 @@
   },
   {
    "path": "scripts/verify_solutions.py",
-   "bytes": 9595,
-   "sha256": "51e846c7a5f429fc0d6a234c65614c6aadcef2a48fdc01583d9408438f82b199"
+   "bytes": 12243,
+   "sha256": "fa7be889346bd6d71c1fd1959197b19e6097fff529b301b8327eb9e3d05c2c6d"
   },
   {
    "path": "solutions/best_solutions.json",
@@ -85,6 +85,11 @@
    "path": "solutions/restricted_list_best_solutions.json",
    "bytes": 3725,
    "sha256": "bc2a55be559a692e4c284aa28eb4a64f7d363ebff3f896e69e25e2abc52351e3"
+  },
+  {
+   "path": "solutions/run_solutions.json",
+   "bytes": 747215,
+   "sha256": "0315c1977ffa201a4df5640b194fb973c4d20340e6ce5f3b48eef9b3bc5b13b5"
   },
   {
    "path": "solutions/transferred_solutions.json",
